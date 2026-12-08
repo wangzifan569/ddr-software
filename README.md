@@ -83,7 +83,7 @@ The following commands are executed in a Linux terminal.
 8. Install the plotting dependency:
 
    ```bash
-   python -m pip install matplotlib
+  python -m pip install -r requirements.txt
    ```
 
 9. Confirm that Matplotlib can be imported:
