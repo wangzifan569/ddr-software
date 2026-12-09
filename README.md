@@ -370,7 +370,7 @@ Raw measurement files are stored in `results/board/`:
 ## Be Careful
 
 1. Current board verification covers the two configurations listed above.
-   The full simulation sweep has not been verified on the board.
+   
 2. Simulation CSV and raw ILA CSV use different formats. Do not use an
    ILA export as input to the simulation plotting script.
 3. A fresh ILA capture does not automatically mean a new benchmark run.
