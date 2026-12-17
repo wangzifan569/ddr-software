@@ -7,7 +7,47 @@ ILA captures the performance counters, and Python processes the exported data.
 
 Hardware project: [ddr-hardware](https://github.com/wangzifan569/ddr-hardware).
 
+## U200 board sweep
+
+[Measured data](results/board/U200_results.csv) · [Analysis script](plot_board_results.py) · [Hardware source](https://github.com/wangzifan569/ddr-hardware/blob/6ca458f/ddr/results/U200_results.csv)
+
+All 12 configurations completed with `done=1` and `failed=0`. Each row represents one configuration on the U200 using RCB addressing. The counters are converted at an assumed 300 MHz. The four older raw captures below are a separate experiment.
+
+| Burst (B) | Stride (B) | Mixed (GB/s) | Read only (GB/s) | Write only (GB/s) | Read-only first / last beat (ns) |
+|---:|---:|---:|---:|---:|---:|
+| 256 | 256 | 16.85 | 17.74 | 17.08 | 98.76 / 108.76 |
+| 256 | 65,536 | 7.12 | 8.53 | 5.97 | 149.47 / 165.12 |
+| 512 | 512 | 16.95 | 17.71 | 16.97 | 98.61 / 123.82 |
+| 512 | 65,536 | 10.02 | 11.53 | 8.74 | 129.55 / 162.40 |
+
+![Bandwidth by mode and address pattern](board_figures/throughput.svg)
+
+With consecutive bursts, read bandwidth reached 17.74 GB/s at 256 B and 17.71 GB/s at 512 B. At a 64 KiB stride, doubling burst size increased mixed bandwidth from 7.12 to 10.02 GB/s.
+
+![Mixed bandwidth for consecutive and spaced bursts](board_figures/stride.svg)
+
+At 256 B, increasing the stride to 64 KiB raised mean read-only first-beat latency from 98.76 to 149.47 ns. Latencies include queueing under the measured load. Each value averages 512 AXI read bursts. Write-only rows leave both latency fields empty.
+
+![Read-only mean latency to first and last beat](board_figures/latency.svg)
+
+### Reproduce the board figures
+
+Run from the software repository root with Python 3.10. The board script uses the standard library. Matplotlib is needed for the separate simulation plots.
+
+```bash
+python3 plot_board_results.py
+```
+
+The script checks the 12 combinations, completion flags and counter calculations before writing three SVGs under `board_figures/`. It reads the summary CSV directly. Keep the older raw ILA captures separate.
+
+- Modes 0, 1 and 2 mean mixed, read only and write only. Each active direction transfers 512 requests of the specified burst size.
+- Bandwidth in decimal GB/s equals total payload bytes times 0.3 divided by elapsed cycles. Mixed traffic counts both payloads once over a shared interval.
+- The latency timer starts at AXI read address acceptance and ends at the first or last data transfer. Divide each cycle sum by `readTransactions` and by 0.3 to obtain mean nanoseconds.
+- The summary preserves the earlier bandwidth baseline and percentage change. The plots use the measured `GBps300MHz` column.
+
 ## Table of Contents
+
+- [U200 board sweep](#u200-board-sweep)
 
 - [Software Installation](#software-installation)
 - [Test Configuration](#test-configuration)
@@ -216,6 +256,8 @@ The four-mapping sweep is simulation data. Board measurements below use RCB.
 
 ### Board parameters
 
+The following settings apply to the four historical mixed runs only. See the [U200 board sweep](#u200-board-sweep) for all three modes.
+
 | Parameter | Meaning | Verified setting |
 |---|---|---|
 | Board | Target card | Alveo U200 |
@@ -325,6 +367,8 @@ The read, write and aggregate plots use the same underlying records.
 
 ### Board throughput
 
+Historical mixed runs (December 7, 2026)
+
 Measured on Alveo U200 on 2026-12-07 using RCB mapping.
 All bandwidth figures are aggregate read-plus-write bandwidth in decimal
 GB/s, calculated using approximately 300 MHz.
@@ -369,7 +413,7 @@ Raw measurement files are stored in `results/board/`:
 
 ## Be Careful
 
-1. Current board verification covers the two configurations listed above.
+1. The historical comparison covers two mixed configurations. The newer sweep covers 12 configurations.
    
 2. Simulation CSV and raw ILA CSV use different formats. Do not use an
    ILA export as input to the simulation plotting script.
@@ -384,3 +428,4 @@ Raw measurement files are stored in `results/board/`:
 7. GB/s and GiB/s are different units. Convert units before comparing values.
 8. Numeric validation in the plotting script checks calculation consistency;
    it does not replace hardware data verification.
+
