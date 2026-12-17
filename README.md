@@ -20,17 +20,25 @@ All 12 configurations completed with `done=1` and `failed=0`. Each row represent
 | 512 | 512 | 16.95 | 17.71 | 16.97 | 98.61 / 123.82 |
 | 512 | 65,536 | 10.02 | 11.53 | 8.74 | 129.55 / 162.40 |
 
-![Bandwidth by mode and address pattern](board_figures/throughput.svg)
-
 With consecutive bursts, read bandwidth reached 17.74 GB/s at 256 B and 17.71 GB/s at 512 B. At a 64 KiB stride, doubling burst size increased mixed bandwidth from 7.12 to 10.02 GB/s.
 
-![Mixed bandwidth for consecutive and spaced bursts](board_figures/stride.svg)
+### Original WPS charts · baseline run
 
-At 256 B, increasing the stride to 64 KiB raised mean read-only first-beat latency from 98.76 to 149.47 ns. Latencies include queueing under the measured load. Each value averages 512 AXI read bursts. Write-only rows leave both latency fields empty.
+These charts show the earlier U200 run. All 12 bandwidth values match the CSV's `baseline` column. The table above reports the later run. The latency charts compare mixed traffic (blue) with read-only traffic (orange) in the earlier run.
 
-![Read-only mean latency to first and last beat](board_figures/latency.svg)
+#### Bandwidth by access pattern
 
-### Reproduce the board figures
+![U200 DDR 带宽对比（GB/s）](board_figures/bandwidth.png)
+
+#### First-beat read latency
+
+![U200 DDR 首数据读取延迟（ns）](board_figures/first-beat.png)
+
+#### Last-beat read latency
+
+![U200 DDR 末数据读取延迟（ns）](board_figures/last-beat.png)
+
+### Generate SVG plots for the later run
 
 Run from the software repository root with Python 3.10. The board script uses the standard library. Matplotlib is needed for the separate simulation plots.
 
@@ -43,7 +51,7 @@ The script checks the 12 combinations, completion flags and counter calculations
 - Modes 0, 1 and 2 mean mixed, read only and write only. Each active direction transfers 512 requests of the specified burst size.
 - Bandwidth in decimal GB/s equals total payload bytes times 0.3 divided by elapsed cycles. Mixed traffic counts both payloads once over a shared interval.
 - The latency timer starts at AXI read address acceptance and ends at the first or last data transfer. Divide each cycle sum by `readTransactions` and by 0.3 to obtain mean nanoseconds.
-- The summary preserves the earlier bandwidth baseline and percentage change. The plots use the measured `GBps300MHz` column.
+- The summary preserves the earlier bandwidth baseline and percentage change. The Python-generated SVG plots use the measured `GBps300MHz` column.
 
 ## Table of Contents
 
