@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img"><title>Read-only latency per AXI burst</title>
+<rect width="1000" height="560" fill="#f8fafc"/>
+<g font-family="Arial,sans-serif" fill="#172944">
+<text x="36" y="37" font-size="15" text-anchor="start" font-weight="700">ALVEO U200   /   DDR4     •     RCB     •     300 MHz</text>
+<text x="36" y="82" font-size="31" text-anchor="start" font-weight="700">Read-only latency per AXI burst</text>
+<text x="36" y="126" font-size="17" text-anchor="start" font-weight="400">Mean latency (ns)</text>
+<rect x="400" y="112" width="15" height="15" fill="#3454ad"/>
+<text x="423" y="126" font-size="16" text-anchor="start" font-weight="400">First beat</text>
+<rect x="588" y="112" width="15" height="15" fill="#007b74"/>
+<text x="611" y="126" font-size="16" text-anchor="start" font-weight="400">Last beat</text>
+<path d="M85 448H970" stroke="#cbd5e1"/>
+<text x="70" y="453" font-size="16" text-anchor="end" font-weight="400">0</text>
+<path d="M85 392H970" stroke="#cbd5e1"/>
+<text x="70" y="397" font-size="16" text-anchor="end" font-weight="400">40</text>
+<path d="M85 336H970" stroke="#cbd5e1"/>
+<text x="70" y="341" font-size="16" text-anchor="end" font-weight="400">80</text>
+<path d="M85 280H970" stroke="#cbd5e1"/>
+<text x="70" y="285" font-size="16" text-anchor="end" font-weight="400">120</text>
+<path d="M85 224H970" stroke="#cbd5e1"/>
+<text x="70" y="229" font-size="16" text-anchor="end" font-weight="400">160</text>
+<path d="M85 168H970" stroke="#cbd5e1"/>
+<text x="70" y="173" font-size="16" text-anchor="end" font-weight="400">200</text>
+<text x="195.625" y="482" font-size="16" text-anchor="middle" font-weight="700">256 / 256</text>
+<rect x="138.625" y="309.74019999999996" width="50" height="138.2598" rx="3" fill="#3454ad"/>
+<text x="163.625" y="299.74019999999996" font-size="15" text-anchor="middle" font-weight="700">98.76</text>
+<rect x="202.625" y="295.74019999999996" width="50" height="152.2598" rx="3" fill="#007b74"/>
+<text x="227.625" y="285.74019999999996" font-size="15" text-anchor="middle" font-weight="700">108.76</text>
+<text x="416.875" y="482" font-size="16" text-anchor="middle" font-weight="700">256 / 65,536</text>
+<rect x="359.875" y="238.74759999999998" width="50" height="209.25240000000002" rx="3" fill="#3454ad"/>
+<text x="384.875" y="228.74759999999998" font-size="15" text-anchor="middle" font-weight="700">149.47</text>
+<rect x="423.875" y="216.83620000000002" width="50" height="231.16379999999998" rx="3" fill="#007b74"/>
+<text x="448.875" y="206.83620000000002" font-size="15" text-anchor="middle" font-weight="700">165.12</text>
+<text x="638.125" y="482" font-size="16" text-anchor="middle" font-weight="700">512 / 512</text>
+<rect x="581.125" y="309.9418" width="50" height="138.0582" rx="3" fill="#3454ad"/>
+<text x="606.125" y="299.9418" font-size="15" text-anchor="middle" font-weight="700">98.61</text>
+<rect x="645.125" y="274.64919999999995" width="50" height="173.35080000000002" rx="3" fill="#007b74"/>
+<text x="670.125" y="264.64919999999995" font-size="15" text-anchor="middle" font-weight="700">123.82</text>
+<text x="859.375" y="482" font-size="16" text-anchor="middle" font-weight="700">512 / 65,536</text>
+<rect x="802.375" y="266.6286" width="50" height="181.3714" rx="3" fill="#3454ad"/>
+<text x="827.375" y="256.6286" font-size="15" text-anchor="middle" font-weight="700">129.55</text>
+<rect x="866.375" y="220.6456" width="50" height="227.3544" rx="3" fill="#007b74"/>
+<text x="891.375" y="210.6456" font-size="15" text-anchor="middle" font-weight="700">162.40</text>
+<text x="500" y="529" font-size="16" text-anchor="middle" font-weight="400">Burst / stride (bytes)</text>
+</g></svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img"><title>Bandwidth by traffic mode</title>
+<rect width="1000" height="560" fill="#f8fafc"/>
+<g font-family="Arial,sans-serif" fill="#172944">
+<text x="36" y="37" font-size="15" text-anchor="start" font-weight="700">ALVEO U200   /   DDR4     •     RCB     •     300 MHz</text>
+<text x="36" y="82" font-size="31" text-anchor="start" font-weight="700">Bandwidth by traffic mode</text>
+<text x="36" y="126" font-size="17" text-anchor="start" font-weight="400">GB/s</text>
+<rect x="400" y="112" width="15" height="15" fill="#3454ad"/>
+<text x="423" y="126" font-size="16" text-anchor="start" font-weight="400">Mixed</text>
+<rect x="588" y="112" width="15" height="15" fill="#007b74"/>
+<text x="611" y="126" font-size="16" text-anchor="start" font-weight="400">Read only</text>
+<rect x="776" y="112" width="15" height="15" fill="#ac4e12"/>
+<text x="799" y="126" font-size="16" text-anchor="start" font-weight="400">Write only</text>
+<path d="M85 448H970" stroke="#cbd5e1"/>
+<text x="70" y="453" font-size="16" text-anchor="end" font-weight="400">0</text>
+<path d="M85 392H970" stroke="#cbd5e1"/>
+<text x="70" y="397" font-size="16" text-anchor="end" font-weight="400">4</text>
+<path d="M85 336H970" stroke="#cbd5e1"/>
+<text x="70" y="341" font-size="16" text-anchor="end" font-weight="400">8</text>
+<path d="M85 280H970" stroke="#cbd5e1"/>
+<text x="70" y="285" font-size="16" text-anchor="end" font-weight="400">12</text>
+<path d="M85 224H970" stroke="#cbd5e1"/>
+<text x="70" y="229" font-size="16" text-anchor="end" font-weight="400">16</text>
+<path d="M85 168H970" stroke="#cbd5e1"/>
+<text x="70" y="173" font-size="16" text-anchor="end" font-weight="400">20</text>
+<text x="195.625" y="482" font-size="16" text-anchor="middle" font-weight="700">256 / 256</text>
+<rect x="106.625" y="212.08740000000003" width="50" height="235.91259999999997" rx="3" fill="#3454ad"/>
+<text x="131.625" y="202.08740000000003" font-size="15" text-anchor="middle" font-weight="700">16.85</text>
+<rect x="170.625" y="199.57840000000002" width="50" height="248.42159999999998" rx="3" fill="#007b74"/>
+<text x="195.625" y="189.57840000000002" font-size="15" text-anchor="middle" font-weight="700">17.74</text>
+<rect x="234.625" y="208.859" width="50" height="239.141" rx="3" fill="#ac4e12"/>
+<text x="259.625" y="198.859" font-size="15" text-anchor="middle" font-weight="700">17.08</text>
+<text x="416.875" y="482" font-size="16" text-anchor="middle" font-weight="700">256 / 65,536</text>
+<rect x="327.875" y="348.3802" width="50" height="99.61980000000001" rx="3" fill="#3454ad"/>
+<text x="352.875" y="338.3802" font-size="15" text-anchor="middle" font-weight="700">7.12</text>
+<rect x="391.875" y="328.559" width="50" height="119.44099999999999" rx="3" fill="#007b74"/>
+<text x="416.875" y="318.559" font-size="15" text-anchor="middle" font-weight="700">8.53</text>
+<rect x="455.875" y="364.476" width="50" height="83.524" rx="3" fill="#ac4e12"/>
+<text x="480.875" y="354.476" font-size="15" text-anchor="middle" font-weight="700">5.97</text>
+<text x="638.125" y="482" font-size="16" text-anchor="middle" font-weight="700">512 / 512</text>
+<rect x="549.125" y="210.6636" width="50" height="237.3364" rx="3" fill="#3454ad"/>
+<text x="574.125" y="200.6636" font-size="15" text-anchor="middle" font-weight="700">16.95</text>
+<rect x="613.125" y="200.02640000000002" width="50" height="247.97359999999998" rx="3" fill="#007b74"/>
+<text x="638.125" y="190.02640000000002" font-size="15" text-anchor="middle" font-weight="700">17.71</text>
+<rect x="677.125" y="210.4074" width="50" height="237.5926" rx="3" fill="#ac4e12"/>
+<text x="702.125" y="200.4074" font-size="15" text-anchor="middle" font-weight="700">16.97</text>
+<text x="859.375" y="482" font-size="16" text-anchor="middle" font-weight="700">512 / 65,536</text>
+<rect x="770.375" y="307.7718" width="50" height="140.2282" rx="3" fill="#3454ad"/>
+<text x="795.375" y="297.7718" font-size="15" text-anchor="middle" font-weight="700">10.02</text>
+<rect x="834.375" y="286.6332" width="50" height="161.36679999999998" rx="3" fill="#007b74"/>
+<text x="859.375" y="276.6332" font-size="15" text-anchor="middle" font-weight="700">11.53</text>
+<rect x="898.375" y="325.67920000000004" width="50" height="122.32079999999999" rx="3" fill="#ac4e12"/>
+<text x="923.375" y="315.67920000000004" font-size="15" text-anchor="middle" font-weight="700">8.74</text>
+<text x="500" y="529" font-size="16" text-anchor="middle" font-weight="400">Burst / stride (bytes)</text>
+</g></svg>
